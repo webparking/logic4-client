@@ -278,6 +278,27 @@ class EmailRequest extends Request
     }
 
     /**
+     * Update een emailbox o.b.v. meegestuurde user Id.
+     *
+     * @param array{
+     *     Id?: int,
+     *     Name?: string|null,
+     *     ParentId?: int|null,
+     *     UserCanRead?: bool,
+     *     UserCanDelete?: bool,
+     *     SortId?: int,
+     *     NewMessages?: int,
+     *     HasEmails?: bool,
+     * } $parameters
+     *
+     * @throws Logic4ApiException
+     */
+    public function updateEmailBox(array $parameters = []): void
+    {
+        $this->getClient()->post('/v3/Email/UpdateEmailBox', ['json' => $parameters]);
+    }
+
+    /**
      * Update een bestaande email.
      *
      * @param array{

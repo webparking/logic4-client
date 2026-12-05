@@ -8,6 +8,8 @@ use Webparking\Logic4Client\Exceptions\Logic4ApiException;
 use Webparking\Logic4Client\Request;
 use Webparking\Logic4Client\Responses\V30\BasicProductData;
 use Webparking\Logic4Client\Responses\V30\Brand;
+use Webparking\Logic4Client\Responses\V30\EconomicOperatorConfigResult;
+use Webparking\Logic4Client\Responses\V30\EconomicOperatorTypeResult;
 use Webparking\Logic4Client\Responses\V30\PackingMaterialDepositType;
 use Webparking\Logic4Client\Responses\V30\ProductAssemblyRecipeItem;
 use Webparking\Logic4Client\Responses\V30\ProductBarcode;
@@ -87,6 +89,7 @@ class ProductRequest extends Request
      *     HidePricesOnWebsite?: bool,
      *     ShowOfferButtonOnWebsite?: bool,
      *     HideStartingPricesOnWebsite?: bool,
+     *     EconomicOperatorConfigId?: int|null,
      * } $parameters
      *
      * @throws Logic4ApiException
@@ -289,6 +292,45 @@ class ProductRequest extends Request
             static fn (array $data) => ProductCompositionItem::make($data),
             $this->buildResponse(
                 $this->getClient()->post('/v3/Products/GetComposedProductComposition', ['json' => $value]),
+            ),
+        );
+    }
+
+    /**
+     * Verkrijg marktdeelnemer configuraties o.b.v. het filter, inclusief de marktdeelnemers per type en de gekoppelde artikelen.
+     *
+     * @param array{
+     *     ConfigId?: int|null,
+     *     ProductId?: int|null,
+     * } $parameters
+     *
+     * @return array<array-key, EconomicOperatorConfigResult>
+     *
+     * @throws Logic4ApiException
+     */
+    public function getEconomicOperatorConfigs(array $parameters = []): array
+    {
+        return array_map(
+            static fn (array $data) => EconomicOperatorConfigResult::make($data),
+            $this->buildResponse(
+                $this->getClient()->post('/v3/Products/GetEconomicOperatorConfigs', ['json' => $parameters]),
+            ),
+        );
+    }
+
+    /**
+     * Verkrijg alle marktdeelnemer typen.
+     *
+     * @return array<array-key, EconomicOperatorTypeResult>
+     *
+     * @throws Logic4ApiException
+     */
+    public function getEconomicOperatorConfigTypes(): array
+    {
+        return array_map(
+            static fn (array $data) => EconomicOperatorTypeResult::make($data),
+            $this->buildResponse(
+                $this->getClient()->get('/v3/Products/GetEconomicOperatorConfigTypes'),
             ),
         );
     }
@@ -912,6 +954,7 @@ class ProductRequest extends Request
      *     OfferEndDate?: string|null,
      *     OfferFromPrice?: number|null,
      *     OfferToPrice?: number|null,
+     *     EconomicOperatorConfigId?: int|null,
      * } $parameters
      *
      * @throws Logic4ApiException
