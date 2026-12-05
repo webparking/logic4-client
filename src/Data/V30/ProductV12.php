@@ -99,6 +99,7 @@ class ProductV12
         public bool $hidePricesOnWebsite,
         public bool $showOfferButtonOnWebsite,
         public bool $hideStartingPricesOnWebsite,
+        public ?int $economicOperatorConfigId,
     ) {
     }
 
@@ -189,6 +190,7 @@ class ProductV12
             hidePricesOnWebsite: $data['HidePricesOnWebsite'] ?? false,
             showOfferButtonOnWebsite: $data['ShowOfferButtonOnWebsite'] ?? false,
             hideStartingPricesOnWebsite: $data['HideStartingPricesOnWebsite'] ?? false,
+            economicOperatorConfigId: $data['EconomicOperatorConfigId'] ?? null,
         );
     }
 }
